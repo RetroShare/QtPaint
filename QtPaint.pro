@@ -1,6 +1,19 @@
 !include("../Common/retroshare_plugin.pri"): error("Could not include file ../Common/retroshare_plugin.pri")
 !include("../../libretroshare/src/use_libretroshare.pri"):error("Including")
 
+############################ QtPaint own version #################################
+# Version numbers are in qtpaint_version.h.in; the git commit is read here.
+QTPAINT_GIT_REV = 0000000
+exists($$PWD/.git/HEAD) {
+	QTPAINT_GIT_SHA = $$cat($$PWD/.git/HEAD)
+	contains(QTPAINT_GIT_SHA, "ref:"): QTPAINT_GIT_SHA = $$cat($$PWD/.git/$$last(QTPAINT_GIT_SHA))
+	!isEmpty(QTPAINT_GIT_SHA): QTPAINT_GIT_REV = $$str_member($$QTPAINT_GIT_SHA, 0, 6)
+	# re-run qmake on the next "make" after a commit, pull or checkout
+	QMAKE_INTERNAL_INCLUDED_FILES += $$PWD/.git/HEAD $$PWD/.git/logs/HEAD
+}
+QMAKE_SUBSTITUTES += qtpaint_version.h.in
+INCLUDEPATH += $$OUT_PWD
+
 CONFIG += qt uic qrc resources
 TARGET = QtPaint
 

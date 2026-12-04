@@ -21,6 +21,7 @@
 #include "paintchatplugin.h"
 
 #include "paintchatpopupchatdialog.h"
+#include "qtpaint_version.h"   // generated from qtpaint_version.h.in
 
 #define IMAGE_QTPAINT ":/icons/app.png"
 
@@ -74,10 +75,12 @@ std::string PaintChatPlugin::getPluginName()const{
     return std::string("QtPaint");
 }
 void PaintChatPlugin::getPluginVersion(int &major, int &minor, int &build, int &svn_rev)const{
-	major = RS_MAJOR_VERSION;
-	minor = RS_MINOR_VERSION;
-	build = RS_MINI_VERSION;
-	svn_rev = 1;
+	// QtPaint's own version (qtpaint_version.h.in); svn_rev is the first
+	// 7 hex digits of the git commit.
+	major = QTPAINT_VERSION_MAJOR;
+	minor = QTPAINT_VERSION_MINOR;
+	build = QTPAINT_VERSION_BUILD;
+	svn_rev = QTPAINT_GIT_REV_NUM;
 }
 void PaintChatPlugin::setInterfaces(RsPlugInInterfaces &interfaces){
 
