@@ -28,12 +28,9 @@ PaintChatPopupChatDialog::PaintChatPopupChatDialog(ChatWidget *chatWidget)
     paintChatWindow->hide();
 
     paintChatWindowToggleButton = new QToolButton ;
-    //paintChatWindowToggleButton->setMinimumSize(QSize(28,28)) ;
-    //paintChatWindowToggleButton->setMaximumSize(QSize(28,28)) ;
     paintChatWindowToggleButton->setText(QString()) ;
     paintChatWindowToggleButton->setToolTip(tr("QtPaint"));
     paintChatWindowToggleButton->setAutoRaise(true);
-    paintChatWindowToggleButton->setIconSize(QSize(28,28));
 
     QIcon icon ;
     icon.addPixmap(QPixmap(":/icons/app.png"));
@@ -42,6 +39,17 @@ PaintChatPopupChatDialog::PaintChatPopupChatDialog(ChatWidget *chatWidget)
     connect(paintChatWindowToggleButton,SIGNAL(clicked()),this,SLOT(togglePaintChatWindow()));
 
     mChatWidget->addChatBarWidget(paintChatWindowToggleButton) ;
+
+    // addChatBarWidget() forces a fixed size that is only ~2px larger than the
+    // icon, so the button ends up smaller than the built-in chat bar buttons
+    // (which keep the normal QToolButton padding). Match a built-in button.
+    QToolButton *refButton = mChatWidget->findChild<QToolButton*>("emoteiconButton");
+    if (refButton) {
+        paintChatWindowToggleButton->setIconSize(refButton->iconSize());
+        paintChatWindowToggleButton->setFixedSize(refButton->sizeHint());
+    } else {
+        paintChatWindowToggleButton->setIconSize(QSize(28,28));
+    }
 }
 
 void PaintChatPopupChatDialog::togglePaintChatWindow(){
