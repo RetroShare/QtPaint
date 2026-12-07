@@ -70,6 +70,7 @@ bool PaintArea::loadImage(const QString& path)
     }
     image = image.convertToFormat(QImage::Format_ARGB32_Premultiplied);
     m_paintWidget->setSingleLayer(image);
+    m_paintWidget->rezoom(m_zoom); // keep widget size in sync with the zoom used by adjustedPos()
     return true;
 }
 
@@ -84,6 +85,7 @@ void PaintArea::setBlankLayer(int width, int height, QColor fill)
     pixmap.fill(fill);
     QImage image = pixmap.toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
     m_paintWidget->setSingleLayer(image);
+    m_paintWidget->rezoom(m_zoom); // keep widget size in sync with the zoom used by adjustedPos()
 }
 
 void PaintArea::mouseMove(const QPoint& pos, QImage* layer)
@@ -235,6 +237,7 @@ void PaintArea::transform(int type)
     case ROTATE_LEFT:
     case ROTATE_RIGHT:
         m_paintWidget->rotate(type);
+        m_paintWidget->rezoom(m_zoom); // rotate() resizes to 100%
         break;
     }
     m_paintWidget->repaint();
