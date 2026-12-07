@@ -37,6 +37,9 @@ PaintWidget::PaintWidget(QWidget *parent) : QWidget(parent), m_selectedLayer(0)
 
 void PaintWidget::mouseMoveEvent(QMouseEvent* event)
 {
+    // Only paint while the left button is actually held down
+    if (!(event->buttons() & Qt::LeftButton))
+        return;
     emit mouseMove(event->pos(), m_layers[m_selectedLayer].image());
 }
 

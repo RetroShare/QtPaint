@@ -31,6 +31,7 @@ static const int DEFAULT_ZOOM = 100;
 
 PaintArea::PaintArea(QWidget* parent) : QScrollArea(parent), m_paintWidget(new PaintWidget())
 {
+    m_collectMouseMove = false;
     m_antialiasingEnabled = false;
     m_selectedTool = 0;
     m_brush = QColor(0xFF, 0xFF, 0xFF, 0x00);
